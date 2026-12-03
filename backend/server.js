@@ -20,7 +20,15 @@ const app = express();
 
 // Core middleware
 app.use(express.json());
-app.use(cors());
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(",").map((url) => url.trim())
+  : [];
+
+app.use(
+  cors({
+    origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+  })
+);
 
 // Root & health-check routes
 app.get("/", (req, res) => {
