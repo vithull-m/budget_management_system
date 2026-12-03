@@ -1,26 +1,60 @@
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const mongoose = require("mongoose");
+const connectDB = require("./config/db");
+const seedDefaults = require("./config/seed");
+const authRoutes = require("./routes/authRoutes");
+const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
-// Load environment variables from .env file
-dotenv.config();
+// Load environment variables from backend/.env regardless of working directory
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 const app = express();
 
-// Built-in middleware to parse JSON request bodies
+// Core middleware
 app.use(express.json());
-// Allow requests from the React frontend
 app.use(cors());
 
-// Basic health-check route for Phase 1 verification
+// Root & health-check routes
 app.get("/", (req, res) => {
   res.json({
     message: "Personal Expense & Budget Management System API is running",
   });
 });
 
+app.get("/api/health", (req, res) => {
+  const dbStates = {
+    0: "disconnected",
+    1: "connected",
+    2: "connecting",
+    3: "disconnecting",
+  };
+
+  res.json({
+    status: "ok",
+    database: dbStates[mongoose.connection.readyState] || "unknown",
+  });
+});
+
+// Feature routes
+app.use("/api/auth", authRoutes);
+
+// Error-handling middleware (must come after all routes)
+app.use(notFound);
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Connect to MongoDB, seed default admin & categories if needed, then listen
+const startServer = async () => {
+  await connectDB();
+  await seedDefaults();
+
+  app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+  });
+};
+
+startServer();
