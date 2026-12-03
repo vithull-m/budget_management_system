@@ -22,9 +22,27 @@ function Navbar() {
         {user && (
           <nav className="nav-links" aria-label="Main navigation">
             {user.role === "admin" ? (
-              <NavLink to="/admin" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
-                Admin Dashboard
-              </NavLink>
+              <>
+                <NavLink
+                  to="/admin"
+                  end
+                  className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+                >
+                  Admin Dashboard
+                </NavLink>
+                <NavLink
+                  to="/admin/users"
+                  className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+                >
+                  Users
+                </NavLink>
+                <NavLink
+                  to="/admin/categories"
+                  className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+                >
+                  Categories
+                </NavLink>
+              </>
             ) : (
               <>
                 <NavLink to="/dashboard" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
