@@ -39,7 +39,7 @@ budget_management_system/
 ├── backend/
 │   ├── config/
 │   │   ├── db.js                  # MongoDB connection
-│   │   └── seed.js                # Seeds default Admin & 12 categories
+│   │   └── seed.js                # Seeds the default Admin
 │   ├── controllers/               # MVC request handlers
 │   ├── middleware/
 │   │   ├── authMiddleware.js      # JWT verification & role authorization
@@ -87,7 +87,7 @@ Start the backend server:
 ```bash
 npm run dev
 ```
-On startup, the server connects to MongoDB and automatically seeds the default Admin account and 12 default categories if none exist.
+On startup, the server connects to MongoDB and automatically seeds the default Admin account if it does not exist.
 
 ### 2. Frontend Setup
 ```bash

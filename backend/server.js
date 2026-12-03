@@ -57,7 +57,7 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB, seed default admin & categories if needed, then listen
+// Connect to MongoDB, seed the default admin if needed, then listen
 const startServer = async () => {
   await connectDB();
   await seedDefaults();
