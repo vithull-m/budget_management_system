@@ -6,6 +6,11 @@ const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const seedDefaults = require("./config/seed");
 const authRoutes = require("./routes/authRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const transactionRoutes = require("./routes/transactionRoutes");
+const budgetRoutes = require("./routes/budgetRoutes");
+const reportRoutes = require("./routes/reportRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 // Load environment variables from backend/.env regardless of working directory
@@ -40,6 +45,11 @@ app.get("/api/health", (req, res) => {
 
 // Feature routes
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/transactions", transactionRoutes);
+app.use("/api/budgets", budgetRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Error-handling middleware (must come after all routes)
 app.use(notFound);
