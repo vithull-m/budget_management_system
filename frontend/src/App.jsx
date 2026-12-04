@@ -14,14 +14,26 @@ import UserDashboardPage from "./pages/UserDashboardPage";
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) {
+    return (
+      <div className="page-container">
+        <p className="empty-state">Loading application...</p>
+      </div>
+    );
+  }
   if (!user) return <Navigate to="/login" replace />;
   return <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace />;
 }
 
 function PublicOnlyRoute({ children }) {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) {
+    return (
+      <div className="page-container">
+        <p className="empty-state">Loading application...</p>
+      </div>
+    );
+  }
   if (user) {
     return <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace />;
   }
