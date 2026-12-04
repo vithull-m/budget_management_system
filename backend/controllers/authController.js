@@ -255,10 +255,87 @@ const getCurrentUser = async (req, res) => {
   });
 };
 
+/**
+ * @desc    Update logged-in user's or admin's name, email, or password
+ * @route   PUT /api/auth/profile
+ * @access  Private (User or Admin)
+ */
+const updateProfile = async (req, res, next) => {
+  try {
+    const { name, email, currentPassword, newPassword } = req.body;
+
+    if (!currentPassword) {
+      res.status(400);
+      return next(new Error("Current password is required to save account changes"));
+    }
+
+    const user = await User.findById(req.user._id).select("+password");
+    if (!user) {
+      res.status(404);
+      return next(new Error("User not found"));
+    }
+
+    const isMatch = await user.matchPassword(currentPassword);
+    if (!isMatch) {
+      res.status(401);
+      return next(new Error("Current password is incorrect"));
+    }
+
+    if (name !== undefined) {
+      if (!name.trim() || name.trim().length < 2) {
+        res.status(400);
+        return next(new Error("Name must be at least 2 characters"));
+      }
+      user.name = name.trim();
+    }
+
+    if (email !== undefined) {
+      const normalizedEmail = email.trim().toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
+        res.status(400);
+        return next(new Error("Please provide a valid email address"));
+      }
+
+      const duplicate = await User.findOne({
+        email: normalizedEmail,
+        _id: { $ne: user._id },
+      });
+      if (duplicate) {
+        res.status(400);
+        return next(new Error("This email is already used by another account"));
+      }
+
+      user.email = normalizedEmail;
+    }
+
+    if (newPassword) {
+      if (newPassword.length < 6) {
+        res.status(400);
+        return next(new Error("New password must be at least 6 characters"));
+      }
+      user.password = newPassword;
+    }
+
+    await user.save();
+
+    res.json({
+      message: "Account settings updated successfully",
+      user: formatUserResponse(user),
+      token: generateToken(user),
+    });
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      res.status(400);
+    }
+    next(error);
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   forgotPassword,
   resetPassword,
   getCurrentUser,
+  updateProfile,
 };

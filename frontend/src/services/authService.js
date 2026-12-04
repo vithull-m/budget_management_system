@@ -25,3 +25,9 @@ export const resetPassword = (payload) =>
   });
 
 export const getCurrentUser = () => apiRequest("/auth/me");
+
+export const updateAccountProfile = (payload) =>
+  apiRequest("/auth/profile", {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });

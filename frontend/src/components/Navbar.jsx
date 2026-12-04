@@ -42,6 +42,12 @@ function Navbar() {
                 >
                   Categories
                 </NavLink>
+                <NavLink
+                  to="/settings"
+                  className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+                >
+                  Settings
+                </NavLink>
               </>
             ) : (
               <>
@@ -56,6 +62,9 @@ function Navbar() {
                 </NavLink>
                 <NavLink to="/reports" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
                   Reports
+                </NavLink>
+                <NavLink to="/settings" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
+                  Settings
                 </NavLink>
               </>
             )}

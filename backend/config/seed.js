@@ -4,27 +4,38 @@ const connectDB = require("./db");
 const User = require("../models/User");
 
 /**
- * Seeds the initial Admin user (from .env) if not present.
- * Safe to run multiple times without creating duplicates.
+ * Seeds the initial Admin user (from .env) if no admin exists yet.
+ * If SYNC_ADMIN_FROM_ENV=true is set, syncs the primary admin's email & password from .env.
  */
 const seedDefaults = async () => {
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.ADMIN_PASSWORD;
   const adminName = process.env.ADMIN_NAME?.trim() || "System Admin";
 
-  let adminUser = null;
+  if (!adminEmail || !adminPassword) {
+    return;
+  }
 
-  if (adminEmail && adminPassword) {
-    adminUser = await User.findOne({ email: adminEmail });
-    if (!adminUser) {
-      adminUser = await User.create({
-        name: adminName,
-        email: adminEmail,
-        password: adminPassword,
-        role: "admin",
-      });
-      console.log(`Seeded default admin account: ${adminEmail}`);
-    }
+  const existingAdmin = await User.findOne({ role: "admin" });
+
+  if (!existingAdmin) {
+    await User.create({
+      name: adminName,
+      email: adminEmail,
+      password: adminPassword,
+      role: "admin",
+    });
+    console.log(`Seeded default admin account: ${adminEmail}`);
+    return;
+  }
+
+  if (process.env.SYNC_ADMIN_FROM_ENV === "true") {
+    existingAdmin.name = adminName;
+    existingAdmin.email = adminEmail;
+    existingAdmin.password = adminPassword;
+    existingAdmin.isActive = true;
+    await existingAdmin.save();
+    console.log(`Synced admin account from .env: ${adminEmail}`);
   }
 };
 
