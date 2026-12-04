@@ -2,6 +2,8 @@ const express = require("express");
 const {
   registerUser,
   loginUser,
+  forgotPassword,
+  resetPassword,
   getCurrentUser,
 } = require("../controllers/authController");
 const { protect, authorizeRoles } = require("../middleware/authMiddleware");
@@ -11,6 +13,8 @@ const router = express.Router();
 // Public authentication routes
 router.post("/register", registerUser);
 router.post("/login", loginUser);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
 
 // Protected route for any logged-in user (User or Admin)
 router.get("/me", protect, getCurrentUser);

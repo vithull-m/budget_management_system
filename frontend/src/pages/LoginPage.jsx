@@ -63,6 +63,9 @@ function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            <Link to="/forgot-password" className="auth-secondary-link">
+              Forgot password?
+            </Link>
           </div>
 
           <button

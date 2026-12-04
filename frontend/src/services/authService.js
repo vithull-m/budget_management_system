@@ -12,4 +12,16 @@ export const loginUser = (payload) =>
     body: JSON.stringify(payload),
   });
 
+export const requestPasswordReset = (payload) =>
+  apiRequest("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
+export const resetPassword = (payload) =>
+  apiRequest("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
 export const getCurrentUser = () => apiRequest("/auth/me");

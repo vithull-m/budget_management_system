@@ -73,7 +73,7 @@ budget_management_system/
 ## Setup Instructions
 
 ### Prerequisites
-- Node.js (v18+)
+- Node.js (v20+)
 - MongoDB running locally on `127.0.0.1:27017` (or a MongoDB Atlas connection string)
 
 ### 1. Backend Setup
@@ -82,6 +82,7 @@ cd backend
 npm install
 ```
 Copy `backend/.env.example` to `backend/.env` and set your own `MONGO_URI`, `JWT_SECRET`, and initial Admin credentials (`ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`).
+Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and optionally `SMTP_FROM` to enable password reset emails.
 
 Start the backend server:
 ```bash
@@ -106,6 +107,8 @@ Open `http://localhost:5173/` in your browser.
 | Health | `GET /api/health` | Public | Verify server & MongoDB connection |
 | Auth | `POST /api/auth/register` | Public | Register a new regular user |
 | Auth | `POST /api/auth/login` | Public | Login as User or Admin |
+| Auth | `POST /api/auth/forgot-password` | Public | Email a one-time password reset code |
+| Auth | `POST /api/auth/reset-password` | Public | Set a new password using the emailed code |
 | Auth | `GET /api/auth/me` | Private | Get current user profile |
 | Categories | `GET /api/categories` | Private | List categories (`?type=income\|expense`) |
 | Categories | `POST /api/categories` | Admin | Create category |

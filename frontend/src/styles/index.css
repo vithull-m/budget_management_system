@@ -313,6 +313,11 @@ a {
   outline-offset: 1px;
 }
 
+.auth-secondary-link {
+  align-self: flex-end;
+  font-size: 0.85rem;
+}
+
 .form-actions {
   display: flex;
   gap: 0.65rem;
